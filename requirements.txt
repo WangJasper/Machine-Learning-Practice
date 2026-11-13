@@ -49,6 +49,11 @@ imageio-ffmpeg==0.8.1
 statsmodels==0.15.0
 
 # --- Jupyter / VS Code 内核 ---
+# 【必须锁 8.x】IPython 9 删除了 IPython.core.pylabtools.backend2gui,
+# 而 ipykernel 6.29.5 仍在导入它, 结果 `%matplotlib widget` 直接报
+#   ImportError: cannot import name 'backend2gui'
+# 课程里 16 个 notebook 都用 `%matplotlib widget`, 所以这里必须降到 8.x
+ipython==8.27.0
 ipykernel==6.29.5
 jupyterlab==4.2.5
 notebook==7.2.2
