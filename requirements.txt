@@ -66,11 +66,11 @@ notebook==7.2.2
 #
 # 说明 2: C3W2A2/recsysNN_utils.py 第 1 行是 `import pickle5 as pickle`。
 # pickle5 是 Python 3.8 之前的回溯包, 3.11 上装不了也用不着。
-# 当前环境已在 site-packages 放了一个 pickle5 转发模块
-# (_py311\Lib\site-packages\pickle5.py), 无需额外操作。
+# setup_env.ps1 已在虚拟环境中放好转发模块
+# (_mlenv311\Lib\site-packages\pickle5.py), 无需额外操作。
 #
-# 说明 3: 本机用的是免安装版(embeddable) Python, 它的 ._pth 会禁用
-# "把当前目录加入 sys.path" 的标准行为, 导致 notebook 里
-# `from utils import *` 报 ModuleNotFoundError。
-# 已在 site-packages\sitecustomize.py 里修复, 不要删除该文件。
+# 说明 3: 虚拟环境建在 E:\dsh目录\_mlenv311 而不是项目目录内 —— 因为
+# TensorFlow 的头文件层级很深, venv 放项目内会使完整路径达到 271 字符,
+# 超过 Windows 默认 260 上限, 安装时报 OSError [Errno 2]。
+# 放到短目录后是 188 字符, 安全。
 # ------------------------------------------------------------
