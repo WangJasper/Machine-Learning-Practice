@@ -1,0 +1,35 @@
+{
+  // ===== 本项目专用 VS Code 配置 =====
+  // Python 3.11 环境由本次配置安装在工作区根目录 E:\dsh目录\_py311
+  "python.defaultInterpreterPath": "E:\\dsh目录\\_py311\\python.exe",
+
+  // 不要让终端自动激活环境(该环境不是标准 venv, 手动设 PATH 更稳)
+  "python.terminal.activateEnvironment": false,
+
+  // ==== 关键: notebook 的工作目录必须锁定为"文件所在目录" ====
+  // 课程代码全部用 ./data/xxx.csv 和 ./deeplearning.mplstyle 这类相对路径,
+  // 工作目录不对就会 FileNotFoundError。
+  "jupyter.notebookFileRoot": "${fileDirname}",
+
+  // ===== 体验优化 =====
+  "notebook.lineNumbers": "on",
+  "notebook.output.scrolling": true,
+  "notebook.output.textLineLimit": 60,
+  "jupyter.interactiveWindow.textEditor.executeSelection": true,
+
+  // ===== 把冗余文件从资源管理器里藏起来 =====
+  "files.exclude": {
+    "**/.ipynb_checkpoints": true,
+    "**/__pycache__": true,
+    "**/archive": true
+  },
+  "search.exclude": {
+    "**/.ipynb_checkpoints": true,
+    "**/__pycache__": true,
+    "**/archive": true,
+    "**/*.ipynb": false
+  },
+
+  // notebook 保存时清理输出, 避免 git diff 爆炸(想保留图表就改成 false)
+  "notebook.clearAllOutputs": false
+}

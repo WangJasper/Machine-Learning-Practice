@@ -1,0 +1,50 @@
+# ============================================================
+# Machine Learning Specialization (吴恩达) - 本地运行依赖
+# 适用: 本仓库 2022 版作业代码 (C1 / C2 / C3)
+#
+# 【重要】务必使用 Python 3.11。
+#   - 不要用 Python 3.13 / 3.14: TensorFlow 至今不支持 3.14
+#   - 不要用 Python 3.9 以下: 新版 sklearn 已不支持
+#
+# 安装:
+#   py -3.11 -m venv .venv
+#   .\.venv\Scripts\activate
+#   python -m pip install --upgrade pip
+#   python -m pip install -r requirements.txt
+# ============================================================
+
+# --- 核心科学计算栈 (必须锁定 numpy < 2) ---
+# 课程代码使用 np.Inf 等 NumPy 1.x 别名, numpy 2.x 已删除 -> AttributeError
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.3
+matplotlib==3.8.4
+
+# --- 机器学习 ---
+scikit-learn==1.5.2
+
+# --- 深度学习 (C2 全部 + C3W3 需要) ---
+# 2.15.x 自带 Keras 2.x, 与本课程原始代码最兼容
+# 若装 2.16+ 会默认使用 Keras 3, 个别 API 行为有差异
+# Windows 上即为 CPU 版, 足够跑完所有作业
+tensorflow==2.15.1
+
+# --- 辅助库 ---
+# C3W2A2 的表格打印用 tabulate
+tabulate==0.9.0
+# C2W2A1/lab_utils_common.py 里 `from ipywidgets import Output`
+ipywidgets==8.1.5
+pillow==10.4.0
+h5py==3.11.0
+
+# --- Jupyter / VS Code 内核 ---
+ipykernel==6.29.5
+jupyterlab==4.2.5
+notebook==7.2.2
+
+# ------------------------------------------------------------
+# 说明: C3W3A1 里有 `from pyvirtualdisplay import Display`
+# 那是 Linux 云端 lab 用来开虚拟显示器的, Windows 上装不上也不需要。
+# 你本地跑时如果报 ModuleNotFoundError: pyvirtualdisplay,
+# 直接把那一行 import 和 Display() 相关代码注释掉即可(仅影响无头环境渲染)。
+# ------------------------------------------------------------

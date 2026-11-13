@@ -1,0 +1,26 @@
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+# 执行输出容易让 diff 爆炸; 若想保留运行结果截图可删掉这一行
+#*.nbconvert.ipynb
+
+# ---- 本仓库原始冗余 (作者编辑器残留) ----
+archive/
+logs/
+
+# ---- 重复/临时样式文件 ----
+deeplearning (2).mplstyle
+*.mplstyle~
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
+desktop.ini
