@@ -41,14 +41,31 @@ ipympl==0.10.0
 pillow==10.4.0
 h5py==3.11.0
 
+# C3W3A1/utils.py 用 imageio.get_writer() 把 Lunar Lander 渲染成 gif/mp4
+imageio==2.38.1
+# imageio 写 mp4 需要 ffmpeg 后端(自带二进制, 无需另装 ffmpeg)
+imageio-ffmpeg==0.8.1
+# C3W3A1/utils.py 里 `from statsmodels.iolib.table import SimpleTable`
+statsmodels==0.15.0
+
 # --- Jupyter / VS Code 内核 ---
 ipykernel==6.29.5
 jupyterlab==4.2.5
 notebook==7.2.2
 
 # ------------------------------------------------------------
-# 说明: C3W3A1 里有 `from pyvirtualdisplay import Display`
+# 说明 1: C3W3A1 里有 `from pyvirtualdisplay import Display`
 # 那是 Linux 云端 lab 用来开虚拟显示器的, Windows 上装不上也不需要。
 # 你本地跑时如果报 ModuleNotFoundError: pyvirtualdisplay,
 # 直接把那一行 import 和 Display() 相关代码注释掉即可(仅影响无头环境渲染)。
+#
+# 说明 2: C3W2A2/recsysNN_utils.py 第 1 行是 `import pickle5 as pickle`。
+# pickle5 是 Python 3.8 之前的回溯包, 3.11 上装不了也用不着。
+# 当前环境已在 site-packages 放了一个 pickle5 转发模块
+# (_py311\Lib\site-packages\pickle5.py), 无需额外操作。
+#
+# 说明 3: 本机用的是免安装版(embeddable) Python, 它的 ._pth 会禁用
+# "把当前目录加入 sys.path" 的标准行为, 导致 notebook 里
+# `from utils import *` 报 ModuleNotFoundError。
+# 已在 site-packages\sitecustomize.py 里修复, 不要删除该文件。
 # ------------------------------------------------------------
